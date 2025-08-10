@@ -1,0 +1,35 @@
+services:
+  intelligent_scheduler:
+    build: ./Services/Intelligent_Scheduler
+    ports:
+      - "5002:5002"
+
+  smart_content_recommendation:
+    build: ./Services/Smart_Content_Recommendation
+    ports:
+      - "5004:5004"
+
+  automated_quiz_generation:
+    build: ./Services/Automated_Quiz_Generation
+    ports:
+      - "5005:5005"
+
+  student_performance_analysis:
+    build: ./Services/Student_Performance_Analysis
+    ports:
+      - "5003:5003"
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: student_analytics
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
